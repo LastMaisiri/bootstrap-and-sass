@@ -1,0 +1,105 @@
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+@mixin transition($property: all, $duration: $transition-base, $ease: ease-in-out) {
+  transition: $property $duration $ease;
+}
+
+@mixin box-shadow($shadow: $box-shadow) {
+  box-shadow: $shadow;
+}
+
+@mixin responsive-font($base-size, $mobile-size: null) {
+  font-size: $base-size;
+  @if $mobile-size != null {
+    @media (max-width: $breakpoint-md) {
+      font-size: $mobile-size;
+    }
+  } @else {
+    @media (max-width: $breakpoint-md) {
+      font-size: $base-size * 0.9;
+    }
+  }
+}
+
+
+@mixin gradient-bg($color1: $primary-color, $color2: $secondary-color) {
+  background: linear-gradient(135deg, $color1 0%, $color2 100%);
+}
+
+
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+
+@mixin responsive-container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 0 $spacing-lg;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: 0 $spacing-md;
+  }
+}
+
+
+@mixin ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin overlay($bg-color: rgba(0, 0, 0, 0.5), $z-index: 1) {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $bg-color;
+    z-index: $z-index;
+  }
+}
+
+@mixin hover-scale($scale: 1.05) {
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: scale($scale);
+  }
+}
+@mixin focus-ring($color: $primary-color, $width: 2px, $offset: 2px) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
